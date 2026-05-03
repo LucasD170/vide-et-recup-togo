@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vide et Recup' TOGO</title>
+  <meta name="description" content="Vide et Recup' TOGO : une association qui réduit les déchets en France et donne une seconde vie aux objets au Togo." />
+  <style>
+    :root {
+      --green: #0b7a3b;
+      --green-dark: #064525;
+      --green-light: #e8f6ef;
+      --yellow: #f5c542;
+      --yellow-soft: #fff5c9;
+      --red: #d94732;
+      --ink: #17302a;
+      --muted: #66766f;
+      --bg: #fbfaf7;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(10, 61, 42, 0.13);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(251, 250, 247, 0.92);
+      border-bottom: 1px solid rgba(15, 122, 79, 0.1);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--green) 0 48%, var(--yellow) 48% 70%, var(--red) 70% 100%);
+      box-shadow: 0 8px 18px rgba(15, 122, 79, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 0;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: white; box-shadow: 0 12px 30px rgba(15, 122, 79, 0.24); }
+    .btn-secondary { background: var(--yellow); color: #332504; box-shadow: 0 12px 30px rgba(245, 197, 66, 0.25); }
+    .btn-outline { background: white; color: var(--green-dark); border: 1px solid rgba(15, 122, 79, 0.2); }
+    .btn-red { background: var(--red); color: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 22px 52px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      right: -230px;
+      top: -240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,197,66,.42), rgba(245,197,66,0) 62%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      left: -130px;
+      bottom: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,71,50,.15), rgba(217,71,50,0) 65%);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 42px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: .9rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5.3rem);
+      line-height: .96;
+      margin: 18px 0 18px;
+      letter-spacing: -0.075em;
+    }
+
+    .lead {
+      font-size: 1.18rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 660px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 8px 26px rgba(10, 61, 42, 0.07);
+      border: 1px solid rgba(15, 122, 79, 0.08);
+    }
+
+    .stat strong { display: block; font-size: 1.35rem; color: var(--green); }
+    .stat span { color: var(--muted); font-size: .9rem; font-weight: 700; }
+
+    .hero-card {
+      border-radius: 34px;
+      background: white;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+
+    .photo-placeholder {
+      min-height: 440px;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(7,82,53,.25), rgba(7,82,53,.2)),
+        url('https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      color: white;
+    }
+
+    .photo-caption {
+      background: rgba(7, 82, 53, 0.84);
+      padding: 16px;
+      border-radius: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    section { padding: 76px 22px; }
+    .wrap { max-width: 1180px; margin: auto; }
+    .section-head { max-width: 760px; margin-bottom: 32px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.055em; margin: 0 0 14px; }
+    .section-head p { color: var(--muted); font-size: 1.08rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 10px 34px rgba(10, 61, 42, 0.08);
+      border: 1px solid rgba(15, 122, 79, 0.08);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: var(--green-light);
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.03em; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .impact {
+      background: linear-gradient(135deg, var(--green-dark), #0b6535);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact .section-head p, .impact .card p { color: rgba(255,255,255,.78); }
+    .impact .card { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.12); box-shadow: none; }
+    .impact .icon { background: rgba(255,255,255,.14); }
+
+    .form-box {
+      background: white;
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    form { display: grid; gap: 14px; }
+    label { font-weight: 900; font-size: .92rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid rgba(23,48,42,.16);
+      border-radius: 14px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hint { color: var(--muted); font-size: .9rem; margin-top: -6px; }
+
+    .donation-card {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: white;
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 92px;
+    }
+
+    .donation-card p { color: rgba(255,255,255,.84); }
+    .amounts { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 18px 0; }
+    .amounts a {
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.11);
+      color: white;
+      padding: 13px;
+      border-radius: 15px;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .shop-card {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .item-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #dbeee5, #fff4bf);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .sponsors {
+      border: 2px dashed rgba(15,122,79,.28);
+      border-radius: 32px;
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      background: white;
+    }
+
+    .footer {
+      padding: 44px 22px;
+      background: #081d17;
+      color: white;
+    }
+    .footer-inner { max-width: 1180px; margin: auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer a { color: #b9f3d8; }
+
+    @media (max-width: 920px) {
+      .hero-inner, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .photo-placeholder { min-height: 340px; }
+      .stats { grid-template-columns: 1fr; }
+      .field-grid { grid-template-columns: 1fr; }
+      .donation-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a href="#accueil" class="brand" aria-label="Accueil Vide et Recup' TOGO">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Vide et Recup'<br>TOGO</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#donner-objet">Donner un objet</a>
+        <a href="#dons">Faire un don</a>
+        <a href="#objets-exception">Objets d'exception</a>
+        <a class="btn btn-primary" href="#donner-objet">Proposer un objet</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="badge">♻️ Couleurs du Togo · Solidarité · Seconde vie</span>
+          <h1>Vos objets méritent une seconde vie.</h1>
+          <p class="lead">Vide et Recup' TOGO récupère les objets encore fonctionnels, aide à vider locaux, appartements et maisons, puis les envoie au Togo pour qu’ils soient utiles à nouveau.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#donner-objet">Donner un objet</a>
+            <a class="btn btn-secondary" href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">Donner via HelloAsso</a>
+            <a class="btn btn-outline" href="#mission">Découvrir l'association</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>2 impacts</strong><span>moins de déchets, plus d'équipement</span></div>
+            <div class="stat"><strong>1 collecte</strong><span>chez particuliers et entreprises</span></div>
+            <div class="stat"><strong>1 suivi</strong><span>des nouvelles vies des objets</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="photo-placeholder">
+            <div class="photo-caption">
+              <strong>Photos terrain à remplacer</strong><br />Ajouter ici les photos au Togo, collectes, conteneurs et bénéficiaires.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Une association utile des deux côtés.</h2>
+          <p>Nous récupérons les objets dont vous souhaitez vous séparer, à condition qu’ils soient encore utilisables, pour éviter leur destruction et leur permettre de servir au Togo.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="icon">🏠</div><h3>Vider vos espaces</h3><p>Nous accompagnons les particuliers et entreprises pour vider maison, appartement, local ou bureau.</p></article>
+          <article class="card"><div class="icon">🚚</div><h3>Collecter les équipements</h3><p>Vous proposez un objet, envoyez une photo et vos disponibilités, puis nous organisons la récupération.</p></article>
+          <article class="card"><div class="icon">🌍</div><h3>Envoyer au Togo</h3><p>Les objets sont envoyés via conteneurs, revendus à bas prix et accompagnés de conseils pour durer.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Double effet positif.</h2>
+          <p>Chaque objet récupéré peut éviter un déchet en France et devenir un équipement accessible pour une famille, une activité ou une structure au Togo.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="icon">♻️</div><h3>Réduire les déchets</h3><p>Trop d’objets encore fonctionnels finissent en déchetterie. Nous leur donnons une chance supplémentaire.</p></div>
+          <div class="card"><div class="icon">🤝</div><h3>Créer une seconde vie</h3><p>Au Togo, les équipements récupérés sont proposés à bas prix et accompagnés de conseils pour être utilisés plus longtemps.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="donner-objet">
+      <div class="wrap grid-2">
+        <div>
+          <div class="section-head">
+            <h2>Proposer un objet à donner.</h2>
+            <p>Envoyez une photo, une description et vos disponibilités. L’association pourra recevoir les informations par mail ou dans une base de données pour organiser la collecte et préparer les démarches de transport.</p>
+          </div>
+          <div class="card">
+            <h3>Après l'envoi du formulaire</h3>
+            <p>Un email automatique pourra remercier le donateur, proposer une date de passage et enregistrer les informations utiles : contact, adresse, type d’objet, état, photos et choix de suivi.</p>
+          </div>
+        </div>
+        <div class="form-box">
+          <form action="mailto:vide-et-recup.dv@outlook.com" method="post" enctype="text/plain">
+            <div class="field-grid">
+              <div><label for="name">Nom et prénom</label><input id="name" name="Nom" required placeholder="Votre nom" /></div>
+              <div><label for="phone">Téléphone</label><input id="phone" name="Telephone" required placeholder="06 00 00 00 00" /></div>
+            </div>
+            <div><label for="email">Email</label><input id="email" type="email" name="Email" required placeholder="vous@email.fr" /></div>
+            <div><label for="object">Objet à donner</label><input id="object" name="Objet" required placeholder="Ex : machine à laver, ordinateur, meuble..." /></div>
+            <div><label for="state">État de l'objet</label><select id="state" name="Etat"><option>Fonctionnel</option><option>À vérifier</option><option>Réparation légère possible</option></select></div>
+            <div><label for="description">Description</label><textarea id="description" name="Description" placeholder="Dimensions, marque, quantité, état, accessoires, étage, ascenseur..."></textarea></div>
+            <div><label for="photo">Photo de l'objet</label><input id="photo" type="file" name="Photo" accept="image/*" /><p class="hint">Sur GitHub Pages, ce champ devra être relié plus tard à un service externe pour recevoir les photos.</p></div>
+            <div><label for="address">Lieu de rendez-vous / collecte</label><textarea id="address" name="Adresse" required placeholder="Adresse, ville, créneaux disponibles, informations d'accès..."></textarea></div>
+            <div><label for="follow">Souhaitez-vous suivre la seconde vie de votre objet ?</label><select id="follow" name="Suivi"><option>Oui, gratuitement avec des nouvelles générales</option><option>Oui, avec un don financier pour un suivi détaillé</option><option>Non merci</option></select></div>
+            <button class="btn btn-primary" type="submit">Envoyer ma proposition</button>
+            <p class="hint">Version provisoire : ouvre le logiciel mail. Version finale recommandée : formulaire relié à Formspree, Tally, Airtable ou Google Sheets.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="dons">
+      <div class="wrap grid-2">
+        <div class="donation-card">
+          <h2>Faire un don financier.</h2>
+          <p>Un don de 1 €, 5 €, 10 € ou du montant de votre choix aide à financer la collecte, le tri, le transport, les conteneurs et le suivi des objets.</p>
+          <div class="amounts">
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">1 €</a>
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">5 €</a>
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">10 €</a>
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">20 €</a>
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">50 €</a>
+            <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">Libre</a>
+          </div>
+          <a class="btn btn-secondary" href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">Donner via HelloAsso</a>
+        </div>
+        <div>
+          <div class="section-head"><h2>Don ponctuel, suivi ou soutien régulier.</h2><p>Le bouton de don renvoie vers HelloAsso. Le site peut afficher des montants rapides comme 1 €, 5 € ou 10 €, puis rediriger vers la page officielle de l’association.</p></div>
+          <div class="grid-2">
+            <div class="card"><h3>Don rapide</h3><p>Un bouton clair pour soutenir l’association via HelloAsso avec le montant choisi.</p></div>
+            <div class="card"><h3>Suivi détaillé</h3><p>Un don complémentaire peut permettre au donateur de recevoir des nouvelles plus précises de son objet.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objets-exception">
+      <div class="wrap">
+        <div class="section-head"><h2>Objets d'exception.</h2><p>Une page dédiée aux objets rares, beaux ou à forte valeur, vendus au profit de l’association.</p></div>
+        <div class="grid-3">
+          <article class="card shop-card"><div class="item-img">🪑</div><div><h3>Objet à venir</h3><p>Photo, histoire de l’objet, prix, disponibilité.</p></div></article>
+          <article class="card shop-card"><div class="item-img">💡</div><div><h3>Objet à venir</h3><p>Ajouter paiement, réservation ou contact.</p></div></article>
+          <article class="card shop-card"><div class="item-img">📻</div><div><h3>Objet à venir</h3><p>Possibilité de filtrer par catégorie.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors">
+      <div class="wrap">
+        <div class="section-head"><h2>Ils nous soutiennent.</h2><p>Espace réservé aux sponsors, partenaires, collectivités, transporteurs et entreprises mécènes.</p></div>
+        <div class="sponsors"><strong>Logos sponsors à intégrer ici</strong><br />Espace volontairement vide pour l’instant.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>Vide et Recup' TOGO</strong><br />Réduire les déchets en France · Équiper le Togo</div>
+      <div>Contact : <a href="mailto:vide-et-recup.dv@outlook.com">vide-et-recup.dv@outlook.com</a><br />HelloAsso : <a href="https://www.helloasso.com/associations/vide-et-recup-dv-togo" target="_blank" rel="noopener">page officielle</a></div>
+    </div>
+  </footer>
+</body>
+</html>
